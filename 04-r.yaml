@@ -1,0 +1,9 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: devops-tls
+  namespace: roboshop
+rules:
+  - apiGroups: ["*"] # "*" indicates all API groups
+    resources: ["*"] # "*" indicates all resources
+    verbs: ["*"] # "*" indicates all verbs
