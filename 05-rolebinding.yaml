@@ -5,9 +5,23 @@ metadata:
   namespace: roboshop
 subjects:
   - kind: Group
-    name: devops-tls
+    name: devops-tls # this k8 group not the IAM group created in AWS.
     apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: Role
+  name: devops-tls
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+# This cluster role binding allows anyone in the "manager" group to read secrets in any namespace.
+kind: ClusterRoleBinding
+metadata:
+  name: devops-tls
+subjects:
+- kind: Group
+  name: devops-tls # Name is case sensitive
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
   name: devops-tls
   apiGroup: rbac.authorization.k8s.io
