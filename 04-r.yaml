@@ -8,6 +8,8 @@ rules:
     resources: ["*"] # "*" indicates all resources
     verbs: ["*"] # "*" indicates all verbs
 ---
+# cluster role for devops-tls
+
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
