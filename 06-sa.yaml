@@ -13,9 +13,11 @@ metadata:
   name: aws-cli
   namespace: roboshop
 spec:
+  serviceAccountName: secret-reader
   containers:
   - name: aws-cli
     image: amazon/aws-cli
     command: ["sleep", "3600"]
 
-  
+# Retrieve the secret value from AWS Secrets Manager using the AWS CLI
+# aws secretsmanager get-secret-value --secret-id mysql_secret --region ap-southeast-2
