@@ -1,0 +1,21 @@
+# Associate the IAM OIDC provider with the EKS cluster
+# This is required for using IAM roles for service accounts
+
+#eksctl utils associate-iam-oidc-provider --cluster $cluster_name --approve
+
+# Create an IAM service account for the specified cluster, namespace, and service account name, and attach the specified IAM policy.
+
+# eksctl create iamserviceaccount --name secret-reader --namespace roboshop --cluster roboshop-dev --attach-policy-arn arn:aws:iam::178055956973:policy/mysql_secret_reader --approve
+
+apiVersion: v1
+kind: Pod
+metadata: 
+  name: aws-cli
+  namespace: roboshop
+spec:
+  containers:
+  - name: aws-cli
+    image: amazon/aws-cli
+    command: ["sleep", "3600"]
+
+  
